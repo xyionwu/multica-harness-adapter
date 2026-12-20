@@ -1,0 +1,4 @@
+interface:
+  display_name: "Multica Harness 配置"
+  short_description: "根据既有项目规则、资源和交接约定，为本次工作配置 Multica"
+  default_prompt: "使用 $multica-harness-adapter，根据我指定的项目或运行手册配置 Multica。"

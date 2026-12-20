@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+cfuse="$HOME/.local/bin/cfuse"
+engine_version=0.161.0
+if [ "$#" -eq 1 ] && { [ "$1" = "--version" ] || [ "$1" = "-V" ]; }; then
+    # Multica probes the Codex engine version independently of an agent run.
+    exec "$HOME/.codefuse/fuse/engine/bin/codex/$engine_version/codex" --version
+fi
+
+exec "$cfuse" --skip-update --cx --engine-version "$engine_version" "$@"
